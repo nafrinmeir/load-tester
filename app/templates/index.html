@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Load Tester</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; max-width: 800px; }
+    label { display: block; margin-top: 10px; }
+    input { width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 15px; padding: 8px 16px; cursor: pointer; }
+    .results { margin-top: 30px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    .status { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Load Tester</h1>
+
+  <form id="load-form">
+    <label>
+      Target URL:
+      <input type="text" name="target_url" placeholder="https://my-app.com/api/health" required />
+    </label>
+
+    <label>
+      Total requests:
+      <input type="number" name="total_requests" value="50" min="1" />
+    </label>
+
+    <label>
+      Delay between requests (ms):
+      <input type="number" name="delay_ms" value="100" min="0" />
+    </label>
+
+    <button type="submit">Start test</button>
+  </form>
+
+  <div class="status" id="status"></div>
+
+  <div class="results" id="results" style="display:none;">
+    <h2>Results</h2>
+    <p><strong>Test ID:</strong> <span id="res-test-id"></span></p>
+    <p><strong>Target URL:</strong> <span id="res-url"></span></p>
+    <p><strong>Total Requests:</strong> <span id="res-total"></span></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Status code</th>
+          <th>Count</th>
+        </tr>
+      </thead>
+      <tbody id="res-table-body"></tbody>
+    </table>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>

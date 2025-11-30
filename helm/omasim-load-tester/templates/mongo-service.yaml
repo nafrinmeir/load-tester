@@ -1,0 +1,15 @@
+{{- if .Values.mongo.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "omasim-load-tester.fullname" . }}-mongo
+  labels:
+    app: {{ include "omasim-load-tester.name" . }}-mongo
+spec:
+  ports:
+    - port: {{ .Values.mongo.port }}
+      targetPort: {{ .Values.mongo.port }}
+  clusterIP: None
+  selector:
+    app: {{ include "omasim-load-tester.name" . }}-mongo
+{{- end }}

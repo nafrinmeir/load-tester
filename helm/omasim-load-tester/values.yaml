@@ -1,0 +1,25 @@
+replicaCount: 2
+
+image:
+  repository: YOUR_DOCKERHUB_USER/omasim-load-tester
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 5000
+
+mongo:
+  enabled: true
+  image: mongo:6
+  port: 27017
+  persistence:
+    enabled: true
+    size: 10Gi
+
+env:
+  MONGO_DB_NAME: "omasim_database"
+  MONGO_COLLECTION_NAME: "omasim_collection"
+
+resources: {}

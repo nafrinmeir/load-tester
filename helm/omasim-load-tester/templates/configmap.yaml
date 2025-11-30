@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "omasim-load-tester.fullname" . }}-config
+  labels:
+    app: {{ include "omasim-load-tester.name" . }}
+data:
+  MONGO_DB_NAME: {{ .Values.env.MONGO_DB_NAME | quote }}
+  MONGO_COLLECTION_NAME: {{ .Values.env.MONGO_COLLECTION_NAME | quote }}
+  {{- if .Values.mongo.enabled }}
+  MONGO_URI: "mongodb://{{ include "omasim-load-tester.fullname" . }}-mongo:{{ .Values.mongo.port }}/"
+  {{- else }}
+  MONGO_URI: "mongodb://localhost:27017/"
+  {{- end }}
